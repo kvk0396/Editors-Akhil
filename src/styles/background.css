@@ -1,0 +1,127 @@
+/* Common Background Styles with Your Exact Colors */
+.common-background {
+  background: linear-gradient(to bottom right, rgba(23, 37, 84, 0.59), black, rgba(41, 46, 126, 0.771));
+  background-attachment: fixed;
+  background-size: 400% 400%;
+  background-position: 0% 50%;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  animation: gradientRotate 12s ease infinite;
+}
+
+/* Circular gradient rotation animation */
+@keyframes gradientRotate {
+  0% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 100% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  75% {
+    background-position: 0% 100%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Enhanced circular motion with your colors */
+.circular-gradient-bg {
+  background: conic-gradient(
+    from 0deg,
+    rgba(23, 37, 84, 0.4),
+    black,
+    rgba(13, 60, 148, 0.4),
+    black,
+    rgba(23, 37, 84, 0.4)
+  );
+  animation: rotate360 15s linear infinite;
+}
+
+@keyframes rotate360 {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+/* Color cycling overlay that circles around */
+.color-cycling-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 0% 0%, rgba(23, 37, 84, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 100% 0%, rgba(11, 62, 112, 0.879) 0%, transparent 50%),
+    radial-gradient(circle at 0% 100%, rgba(38, 79, 160, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(23, 37, 84, 0.4) 0%, transparent 50%);
+  animation: colorCycle 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes colorCycle {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.6;
+  }
+  25% {
+    transform: rotate(90deg) scale(1.2);
+    opacity: 0.8;
+  }
+  50% {
+    transform: rotate(180deg) scale(1);
+    opacity: 0.6;
+  }
+  75% {
+    transform: rotate(270deg) scale(1.2);
+    opacity: 0.8;
+  }
+}
+
+/* Alternative: Smooth color transition */
+.smooth-color-bg {
+  background: linear-gradient(
+    45deg,
+    rgba(23, 37, 84, 0.3),
+    black,
+    rgba(13, 40, 148, 0.3),
+    black,
+    rgba(23, 37, 84, 0.3)
+  );
+  background-size: 300% 300%;
+  animation: smoothColor 8s ease-in-out infinite;
+}
+
+@keyframes smoothColor {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Ensure sections have consistent spacing */
+.section-wrapper {
+  position: relative;
+  z-index: 1;
+  padding: 4rem 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .section-wrapper {
+    padding: 2rem 0;
+  }
+}
