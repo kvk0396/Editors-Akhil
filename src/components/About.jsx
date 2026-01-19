@@ -40,7 +40,7 @@ const About = () => {
     },
     education: {
       title: "Academic Background",
-      content: "Currently pursuing B.Tech in IT from CMR Engineering College...",
+      content: mockData.personal.education,
     },
     location: {
       title: "Based in Hyderabad",
@@ -49,7 +49,7 @@ const About = () => {
   };
 
   return (
-    <section id="about" className="py-5 position-relative overflow-hidden text-white ">
+    <section id="about" className="py-5 position-relative overflow-hidden text-white  bg-hero-blue">
 
       <div className="bg-overlay position-absolute top-0 start-0 w-100 h-100"></div>
 
@@ -64,9 +64,9 @@ const About = () => {
         <div className="row align-items-center g-5">
           {/* Profile Image */}
           <div className={`col-lg-6 transition-slide-left ${isVisible ? 'show' : ''}`}>
-            <div className="position-relative text-center">
+            <div className="position-relative text-center about-image-wrapper">
               <img
-                src={mockData.personal.image}
+                src={mockData.personal.aboutmeImg}
                 alt={mockData.personal.name}
                 className="img-fluid rounded shadow-lg"
               />
@@ -120,13 +120,17 @@ const About = () => {
             </div>
 
             {/* Button */}
-            <button
-              onClick={handleDownloadResume}
-              className="btn btn-danger d-flex align-items-center gap-2 px-4 py-2 rounded-pill shadow-sm"
+            <a
+              href="/Akhil_Osama_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-danger d-inline-flex align-items-center gap-2 px-4 py-2 rounded-pill shadow-sm"
+              style={{ maxWidth: 'fit-content' }}
             >
               <Download size={20} />
               Download Resume
-            </button>
+            </a>
+
           </div>
         </div>
       </div>

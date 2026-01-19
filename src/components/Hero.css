@@ -1,0 +1,26 @@
+.hero-content-padding {
+    padding-top: 6.5rem !important;
+}
+
+@media (max-width: 767px) {
+    .hero-content-padding {
+        padding-top: 5rem !important;
+    }
+    #home .row {
+        flex-direction: column;
+        text-align: center;
+    }
+    #home .col-lg-6 {
+        width: 100%;
+    }
+    .d-lg-none.mb-4.transition-fade {
+        margin-bottom: 1.5rem !important;
+    }
+    .display-5 {
+        font-size: 2.5rem;
+    }
+    .fs-4 {
+        font-size: 1.25rem;
+    }
+}
+

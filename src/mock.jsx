@@ -1,5 +1,5 @@
 // Mock data for Akhil Osama's Portfolio Website
-import profileImg from './assets/profile.jpg';
+//import profileImg from './assets/profile.jpg';
 import finalcutproLogo from './assets/finalcutprologo.png';
 export const mockData = {
   // Personal Information
@@ -8,11 +8,14 @@ export const mockData = {
     tagline: "Crafting Visuals That Speak Louder Than Words",
     subtitle: "Filmmaker • Video Editor • Creative Director",
     description: "I'm Akhil Osama, a passionate visual content creator based in Hyderabad. I specialize in storytelling through video editing, motion graphics, and photography. Completed B.Tech in IT from CMR Engineering College, I founded Day Dreamer Creations to explore cinematic expression.",
+    education: "Graduated in B.Tech in IT from CMR Engineering College",
     location: "Hyderabad",
     email: "akhilosma@gmail.com",
-    image: profileImg
+    image: "https://res.cloudinary.com/di0zvszij/image/upload/v1768821425/profile_ciar0o.jpg",
+    aboutmeImg : "https://res.cloudinary.com/di0zvszij/image/upload/v1768834631/Photo10_1_ddoqtz.jpg"
+    
   },
-
+  
   // Enhanced Skills data with software logos
   skills: [
     {
@@ -61,15 +64,6 @@ export const mockData = {
       color: "#FF6B35"
     },
     {
-      id: 6,
-      title: "Final Cut Pro",
-      subtitle: "Video Editing",
-      category: "editing",
-      proficiency: 75,
-      logo: finalcutproLogo ,
-      color: "#1B1B1B"
-    },
-    {
       id: 7,
       title: "Adobe Illustrator",
       subtitle: "Vector Graphics",
@@ -77,15 +71,6 @@ export const mockData = {
       proficiency: 82,
       logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/illustrator/illustrator-plain.svg",
       color: "#FF9A00"
-    },
-    {
-      id: 8,
-      title: "Canva Pro",
-      subtitle: "Quick Design Solutions",
-      category: "design",
-      proficiency: 90,
-      logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg",
-      color: "#00C4CC"
     },
     {
       id: 9,
@@ -113,15 +98,6 @@ export const mockData = {
       proficiency: 90,
       logo: "https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png",
       color: "#E4405F"
-    },
-    {
-      id: 12,
-      title: "Vimeo",
-      subtitle: "Professional Hosting",
-      category: "platforms",
-      proficiency: 78,
-      logo: "https://upload.wikimedia.org/wikipedia/commons/9/9a/Vimeo_%282021%29.svg",
-      color: "#1AB7EA"
     }
   ],
 
@@ -129,52 +105,126 @@ export const mockData = {
   portfolio: [
     {
       id: 1,
-      title: "Corporate Brand Film",
+      title: "Mobsters - From Downtown",
       category: "Short Films",
-      duration: "3:45",
-      thumbnail: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=600&h=400&fit=crop",
-      description: "A cinematic brand story showcasing innovation and creativity"
+      duration: "31:04",
+      thumbnail: "https://res.cloudinary.com/di0zvszij/image/upload/v1768830695/THUMBNAIL_smmawy.jpg",
+      video : "https://www.youtube.com/watch?v=lExbxXSctog",
+      description: "A gritty tale of power, loyalty, and betrayal.A Crime Thriller Drama"
     },
     {
       id: 2,
-      title: "Wedding Highlights",
+      title: "Cooking edit",
       category: "Video Edits", 
-      duration: "5:20",
-      thumbnail: "https://images.unsplash.com/photo-1519741497674-611481863552?w=600&h=400&fit=crop",
-      description: "Emotional wedding highlight reel with cinematic grading"
+      duration: "00:27",
+      thumbnail: "https://res.cloudinary.com/di0zvszij/image/upload/v1768827116/Stiching_thumbnail_hjlt1z.jpg",
+      video : "https://res.cloudinary.com/di0zvszij/video/upload/v1768822411/stitching_task_a3vcaq.mp4",
+      description: "The video features rich cinematic color grading, utilizing deep shadows and vibrant warm tones to highlight the textures of the marinade and the sear."
     },
     {
       id: 3,
-      title: "Product Photography",
+      title: "Vikram movie poster edit",
       category: "Photo Edits",
-      duration: "Portfolio",
-      thumbnail: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600&h=400&fit=crop",
-      description: "Professional product shots with creative lighting"
+      // duration: "Portfolio",
+      thumbnail: "https://res.cloudinary.com/di0zvszij/image/upload/v1768832355/Photo4_q9qzhg.jpg",
+      description: "A triptych Vikram movie poster edit, combining three different, high-contrast portraits of the subject. The central image is flanked by two profiles, all with a gritty, textured look. "
     },
     {
       id: 4,
-      title: "Event Coverage",
+      title: "Cafe Edit",
       category: "Video Edits",
-      duration: "8:15", 
-      thumbnail: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&h=400&fit=crop",
-      description: "Dynamic event highlight with multicamera coverage"
+      duration: "00:52", 
+      thumbnail: "https://res.cloudinary.com/di0zvszij/image/upload/v1768827424/FatherCafeThumbnail_cuyscy.jpg",
+      video : "https://res.cloudinary.com/di0zvszij/video/upload/v1768826865/FathersCafe_iltsot.mp4",
+      description: "A dynamic cafe promo video edit"
     },
     {
       id: 5,
-      title: "Brand Identity Design",
-      category: "Graphics",
-      duration: "Brand Kit",
-      thumbnail: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=400&fit=crop",
-      description: "Complete visual identity for tech startup"
+      title: "Voice Over on The Alchemist",
+      category: "Motion Graphics",
+      duration: "00:30",
+      thumbnail: "https://res.cloudinary.com/di0zvszij/image/upload/v1768826580/voice_over_q3uviy.png",
+      video: "https://res.cloudinary.com/di0zvszij/video/upload/v1768825636/VOICE_OVER_assignment-_iu45e6.mp4",
+      description: "A motion graphics demo for a Voice over on the book The Alchemist"
     },
+    
     {
       id: 6,
-      title: "Music Video",
+      title: "The Deal",
       category: "Short Films",
-      duration: "4:30",
-      thumbnail: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=400&fit=crop",
-      description: "Creative music video with visual effects and color grading"
-    }
+      duration: "9:09",
+      thumbnail: "https://res.cloudinary.com/di0zvszij/image/upload/v1768831323/DealThumbnail_ggocpb.jpg",
+      video: "https://www.youtube.com/watch?v=sUQ6dGau70I",
+      description: "My first shortfilm about a thrilling deal gone wrong. A Crime Thriller Drama."
+    },
+
+    {
+      id: 7,
+      title: "Over treated Generation ",
+      category: "Motion Graphics",
+      duration: "00:41",
+      thumbnail: "https://res.cloudinary.com/di0zvszij/image/upload/v1768825376/360_F_286557421_qGGhhdxQz72JUTPyFsRHdmsXTlS8bcMH_hyiwjp.jpg",
+      video: "https://res.cloudinary.com/di0zvszij/video/upload/v1768822875/over_treated_generation_-_animation_required_srwski.mp4",
+      description: "A health realted motion graphics video emphasizing awareness"
+    },
+
+    {
+      id: 8,
+      title: "Bike ride",
+      category: "Video Edits",
+      duration: "00:32",
+      thumbnail: "https://res.cloudinary.com/di0zvszij/image/upload/v1768827996/GTThumbnail_clxm4r.jpg",
+      video: "https://res.cloudinary.com/di0zvszij/video/upload/v1768822361/0625_pgsphv.mp4",
+      description: "A cinematic video edit of a bike rider"
+    },
+    {
+      id: 8,
+      title: "Temporal Warfare",
+      category: "Photo Edits",
+      // duration: "Portfolio",
+      thumbnail: "https://res.cloudinary.com/di0zvszij/image/upload/v1768831855/Photo3_fvgyt2.jpg",
+      description: "A dramatic composite edit featuring the subject with an AK-47 against a complex, layered background of a clock and falling bullets. The warm, high-contrast lighting and overlay text create an action-movie poster aesthetic."
+    },
+    {
+      id: 9,
+      title: "Into the Shadows",
+      category: "Photo Edits",
+      // duration: "Portfolio",
+      thumbnail: "https://res.cloudinary.com/di0zvszij/image/upload/v1768832345/Photo8_rqujyc.jpg",
+      description: "A high-contrast, black and white portrait. The subject is side-lit, creating deep shadows and emphasizing the texture of his hair, beard, and denim shirt. The mood is contemplative and dramatic."
+    },
+    {
+      id: 10,
+      title: "High-Key Reflection",
+      category: "Photo Edits",
+      // duration: "Portfolio",
+      thumbnail: "https://res.cloudinary.com/di0zvszij/image/upload/v1768832336/Photo5_btf96o.jpg",
+      description: "A high-key, black and white portrait with a completely white background. The subject, wearing glasses, is lit from the front, creating a clean, graphic look with sharp contrast."
+    },
+    { 
+      id: 11,
+      title: "The Cowboy edit",
+      category: "Photo Edits",
+      // duration: "Portfolio",
+      thumbnail: "https://res.cloudinary.com/di0zvszij/image/upload/v1768832336/Photo7_jbmfep.jpg",
+      description: "A studio portrait of a subject in a cowboy hat, tipping it. The lighting is a vibrant purple and red split, creating a colorful and atmospheric look, with the light defining the subject's form against a dark background."
+    },
+    { 
+      id: 12,
+      title: "The Survivor",
+      category: "Photo Edits",
+      // duration: "Portfolio",
+      thumbnail: "https://res.cloudinary.com/di0zvszij/image/upload/v1768831853/Photo1_hinwzo.jpg",
+      description: "A composite image placing the subject in a post-apocalyptic zombie scene. The subject, holding a rifle, stands over a zombie, with others in a field under a stormy, moody sky. The lighting is dark and atmospheric, blending the subject into the edited environment."
+    },
+    { 
+      id: 13,
+      title: "Neon Noir",
+      category: "Photo Edits",
+      // duration: "Portfolio",
+      thumbnail: "https://res.cloudinary.com/di0zvszij/image/upload/v1768833553/Photo11_1_ylsq3p.jpg",
+      description: "A moody, close-up portrait with blue and yellow split lighting. The subject looks down, with the lighting creating deep shadows and highlighting the side of his face, emphasizing texture and mood."
+    },
   ],
 
   // Experience timeline
@@ -232,9 +282,9 @@ export const mockData = {
 
   // Social media links
   social: {
-    youtube: "https://youtube.com/@akhilosama",
-    instagram: "https://instagram.com/akhilosama",
-    whatsapp: "+91 9876543210"
+    youtube: "https://www.youtube.com/@akhilosama2561",
+    instagram: "https://www.instagram.com/akhil.osama/",
+    phone: "+91 9398109496"
   },
 
   // Navigation items

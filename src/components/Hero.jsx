@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { ChevronDown, Play, Eye } from 'lucide-react';
 import { mockData } from '../mock';
 import '../custom.css'; // For custom animations, gradients
+import './Hero.css';
+import Navigation from './Navigation';
 
 const Hero = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -33,28 +35,29 @@ const Hero = () => {
 
   return (
     <section id="home" className="position-relative vh-100 overflow-hidden">
+      <Navigation />
       {/* Background Layers */}
       <div className={`position-absolute top-0 start-0 w-100 h-100 ${heroSlides[currentSlide].gradient} transition-bg`}>
         <div className="position-absolute top-0 start-0 w-100 h-100 hero-pattern opacity-50"></div>
       </div>
 
       {/* Content */}
-      <div className="position-relative h-100 container py-5">
+      <div className="position-relative h-100 container py-5 hero-content-padding">
         <div className="row align-items-center h-100">
           {/* Left Side (Image) */}
           <div className="col-lg-6 d-none d-lg-block position-relative">
             <img
               src={mockData.personal.image}
               alt={mockData.personal.name}
-              className="img-fluid rounded-4 shadow-lg object-fit-cover h-75 w-100"
+              className="img-fluid rounded-4 shadow-lg object-fit-cover h-75 w-75"
               style={{ objectFit: 'cover' }}
             />
-            <div className="position-absolute bottom-0 start-0 m-3 px-3 py-2 bg-opacity-25 bg-white rounded-3 border border-white text-white small backdrop-blur">
+            {/* <div className="position-absolute bottom-0 start-0 m-3 px-3 py-2 bg-opacity-25 bg-white rounded-3 border border-white text-white small backdrop-blur">
               <div className="d-flex align-items-center gap-2">
                 <div className="pulse-dot bg-success"></div>
                 {mockData.personal.location}
               </div>
-            </div>
+            </div> */}
           </div>
 
           {/* Right Side (Text) */}
@@ -89,10 +92,10 @@ const Hero = () => {
 
             {/* CTA Buttons */}
             <div className={`d-flex flex-column flex-sm-row gap-3 mb-4 transition-fade ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
-              <button onClick={() => handleCTAClick('showreel')} className="btn btn-danger rounded-pill px-4 d-flex align-items-center gap-2 shadow">
+              {/* <button onClick={() => handleCTAClick('showreel')} className="btn btn-danger rounded-pill px-4 d-flex align-items-center gap-2 shadow">
                 <Play size={18} />
                 Watch Showreel
-              </button>
+              </button> */}
               <button onClick={() => handleCTAClick('portfolio')} className="btn btn-outline-light rounded-pill px-4 d-flex align-items-center gap-2">
                 <Eye size={18} />
                 Explore Portfolio

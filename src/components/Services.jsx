@@ -87,7 +87,7 @@ const Services = () => {
                   </ul>
 
                   <button
-                    className="btn btn-danger w-100 mt-auto d-flex align-items-center justify-content-center gap-2"
+                    className="btn btn-danger w-100 mt-auto d-flex align-items-center justify-content-center gap-2 shadow-red-950"
                     onClick={() => handleGetQuote(service.title)}
                   >
                     Get Quote <ArrowRight size={16} />
@@ -106,7 +106,7 @@ const Services = () => {
 
           <div className="text-center mb-4">
             <h3 className="fw-bold">My Creative Process</h3>
-            <p className="text-secondary small">
+            <p className="text-secondary small text-white">
               From initial concept to final delivery, I ensure every project receives the attention it deserves
             </p>
           </div>

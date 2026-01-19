@@ -1,4 +1,3 @@
-
 .section-with-overlay {
   position: relative;
   z-index: 1;
@@ -345,6 +344,14 @@
   width: 120px;
   height: 120px;
   background-color: rgba(251, 146, 60, 0.1); /* orange-500 */
+
+}
+
+.bg-youtube {
+  background-color: #dc3545 !important;
+}
+.bg-instagram {
+  background: linear-gradient(to right, #f09433, #e6683c, #dc2743, #cc2366, #bc1888) !important;
 }
 
 /* Hover transitions */
@@ -409,23 +416,80 @@
 
 /* Gradient background for service cards */
 .service-card {
-  background: linear-gradient(135deg, #d65454, #1f1f1f);
+  background: linear-gradient(720deg, #bc5353, #1f1f1f);
   border-radius: 1rem;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+
 .service-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
-  background: linear-gradient(135deg, #a73232, #2a2a2a); /* brighter on hover */
+  background: linear-gradient(360deg, #a73232, #2a2a2a); /* brighter on hover */
 }
+
 /* Gradient background for the Creative Process section */
 .creative-process-card {
-  background: linear-gradient(135deg, #d65454, rgba(31, 31, 31, 0.9));
+  background: linear-gradient(720deg, #bc5353, rgba(31, 31, 31, 0.9));
   border-radius: 1rem;
   transition: box-shadow 0.3s ease;
 }
 
 .creative-process-card:hover {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.portfolio-card {
+  background: linear-gradient(720deg, #bc5353, #1f1f1f);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateZ(-5px);
+  /* box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5); */
+  background: linear-gradient(360deg, #a73232, #2a2a2a); /* brighter on hover */
+}
+
+.about-image-wrapper {
+  max-width: 400px;   /* control width */
+  margin: 0 auto;     /* center horizontally */
+}
+
+.about-image-wrapper img {
+  width: 100%;
+  height: auto;
+}
+
+.experience-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 999;
+  display: flex;
+  align-items: flex-end;
+}
+
+.experience-modal {
+  width: 100%;
+  max-height: 85vh;
+  background: #111;
+  border-radius: 16px 16px 0 0;
+  padding: 1.25rem;
+  overflow-y: auto;
+  animation: slideUp 0.3s ease;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  position: absolute;
+  right: 16px;
+  top: 12px;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
 }

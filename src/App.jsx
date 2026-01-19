@@ -14,10 +14,7 @@ import Footer from "./components/Footer";
 
 const Home = () => {
   return (
-    <div className="common-background text-white">
-      {/* Navigation */}
-      <Navigation />
-      
+    <div className=" bg-dark text-white">
       {/* Main Content */}
       <main>
         <Hero />

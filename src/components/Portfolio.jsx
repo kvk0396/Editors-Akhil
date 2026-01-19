@@ -7,6 +7,9 @@ const Portfolio = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const ITEMS_PER_LOAD = 6;
+  const [visibleCount, setVisibleCount] = useState(ITEMS_PER_LOAD);
+  
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -17,7 +20,6 @@ const Portfolio = () => {
       },
       { threshold: 0.3 }
     );
-
     const element = document.getElementById('portfolio');
     if (element) {
       observer.observe(element);
@@ -30,12 +32,20 @@ const Portfolio = () => {
     };
   }, []);
 
-  const categories = ['All', 'Short Films', 'Video Edits', 'Photo Edits', 'Graphics'];
+  useEffect(() => {
+      setVisibleCount(ITEMS_PER_LOAD);
+  }, [selectedCategory]);
+
+    
+
+  const categories = ['All', 'Short Films', 'Video Edits', 'Photo Edits', 'Motion Graphics'];
 
   const filteredProjects = selectedCategory === 'All'
     ? mockData.portfolio
     : mockData.portfolio.filter(project => project.category === selectedCategory);
-
+  const visibleProjects = filteredProjects.slice(0, visibleCount);
+  const hasMore = visibleCount < filteredProjects.length;
+  const isExpanded = visibleCount >= filteredProjects.length;
   const openModal = (project) => {
     setSelectedProject(project);
     setIsModalOpen(true);
@@ -49,7 +59,7 @@ const Portfolio = () => {
   };
 
   return (
-    <section id="portfolio" className="position-relative py-5 text-white overflow-hidden ">
+    <section id="portfolio" className="position-relative py-5 text-white overflow-hidden overflow-hidden bg-hero-blue">
       {/* Background pattern can be done via CSS or image overlay if needed */}
 
       <div className="container position-relative">
@@ -81,7 +91,7 @@ const Portfolio = () => {
 
         {/* Portfolio Grid */}
         <div className="row g-4">
-          {filteredProjects.map((project, index) => (
+          {visibleProjects.map((project, index) => (
             <div className="col-md-6 col-lg-4" key={project.id}>
               <div
                 className="card bg-secondary text-white h-100 border-0 rounded-4 overflow-hidden position-relative"
@@ -115,11 +125,11 @@ const Portfolio = () => {
                 </div>
 
                 {/* Card Body */}
-                <div className="card-body">
+                <div className="card-body portfolio-card">
                   <h5 className="card-title fw-bold">{project.title}</h5>
                   <p className="card-text text-light small">{project.description}</p>
                   <div className="d-flex justify-content-between align-items-center">
-                    <span className="text-danger small">{project.duration}</span>
+                    <span className="small">{project.duration}</span>
                     <Eye size={16} className="text-light" />
                   </div>
                 </div>
@@ -132,10 +142,22 @@ const Portfolio = () => {
 
         {/* Load More */}
         <div className="text-center mt-5">
-          <button className="btn btn-outline-danger rounded-pill px-5 py-2">
-            Load More Projects
-          </button>
+          {filteredProjects.length > ITEMS_PER_LOAD && (
+            <button
+              className="btn btn-outline-danger rounded-pill px-5 py-2"
+              onClick={() => {
+                if (hasMore) {
+                  setVisibleCount(prev => prev + ITEMS_PER_LOAD);
+                } else {
+                  setVisibleCount(ITEMS_PER_LOAD);
+                }
+              }}
+            >
+              {hasMore ? 'Load More Projects' : 'Show Less'}
+            </button>
+          )}
         </div>
+
       </div>
 
       {/* Modal */}
@@ -169,10 +191,23 @@ const Portfolio = () => {
                     <span className="text-white">{selectedProject.category}</span>
                   </div>
                   <div className="d-flex gap-3 mt-4">
-                    <button className="btn btn-danger d-flex align-items-center gap-2">
+                    <button
+                      className="btn btn-danger d-flex align-items-center gap-2"
+                      disabled={!selectedProject.video}
+                      onClick={() => {
+                        if (selectedProject.video) {
+                          window.open(
+                            selectedProject.video,
+                            "_blank",
+                            "noopener,noreferrer"
+                          );
+                        }
+                      }}
+                    >
                       <Play size={16} />
                       Watch Project
                     </button>
+
                     <button className="btn btn-secondary d-flex align-items-center gap-2">
                       <Eye size={16} />
                       View Details

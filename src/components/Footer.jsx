@@ -4,8 +4,9 @@ import { mockData } from '../mock';
 import '../custom.css'; // for blur, gradient, icon effects
 
 const Footer = () => {
-  const handleSocialClick = (platform) => {
-    alert(`Opening ${platform} - this is a mock implementation`);
+
+  const handleSocialClick = (url) => {
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   const handleNavClick = (href) => {
@@ -16,7 +17,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-hero-red text-white position-relative overflow-hidden border-top border-secondary-subtle">
+    <footer className="bg-hero-red text-white position-relative overflow-hidden border-top border-secondary-subtle overflow-hidden bg-hero-blue">
       {/* Background Effects */}
       <div className="footer-blur-layer" />
 
@@ -87,13 +88,13 @@ const Footer = () => {
             <div className="d-flex gap-2">
               <button
                 className="icon-btn bg-dark-subtle hover-bg-red"
-                onClick={() => handleSocialClick('YouTube')}
+                onClick={() => handleSocialClick(mockData.social.youtube)}
               >
                 <Youtube size={18} className="icon-hover text-secondary" />
               </button>
               <button
                 className="icon-btn bg-dark-subtle hover-bg-instagram"
-                onClick={() => handleSocialClick('Instagram')}
+                onClick={() => handleSocialClick(mockData.social.instagram)}
               >
                 <Instagram size={18} className="icon-hover text-secondary" />
               </button>

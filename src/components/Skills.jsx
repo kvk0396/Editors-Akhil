@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { mockData } from '../mock';
+import './Skills.css';
 
 const Skills = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -29,7 +30,7 @@ const Skills = () => {
       : mockData.skills.filter((skill) => skill.category === activeCategory);
 
   return (
-    <section id="skills" className="py-5 text-white position-relative overflow-hidden">
+    <section id="skills" className="py-5 text-white position-relative overflow-hidden bg-hero-blue">
       {/* Section Header */}
       <div className="container position-relative">
         <div className="text-center mb-5">
@@ -58,9 +59,9 @@ const Skills = () => {
         </div>
 
         {/* Skills Grid */}
-        <div className="row g-4">
+        <div className="row g-4 justify-content-center">
           {filteredSkills.map((skill, index) => (
-            <div className="col-sm-6 col-lg-4 col-xl-3" key={skill.id}>
+            <div className="col-md-4" key={skill.id}>
               <div className="card bg-dark border border-secondary h-100 shadow-sm text-white p-3">
                 <div className="d-flex justify-content-start align-items-center mb-3">
                   <div

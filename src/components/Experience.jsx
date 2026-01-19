@@ -6,6 +6,15 @@ import '../custom.css';
 const Experience = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [activeExperience, setActiveExperience] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 992);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -53,7 +62,11 @@ const Experience = () => {
                     activeExperience === index ? 'active-scale' : ''
                   }`}
                   style={{ transitionDelay: `${500 + index * 200}ms` }}
-                  onClick={() => setActiveExperience(index)}
+                  onClick={() => {
+                    setActiveExperience(index);
+                    if (isMobile) setShowModal(true);
+                  }}
+
                 >
                   {/* Dot */}
                   <div className={`timeline-dot ${activeExperience === index ? 'active-dot' : ''}`} />
@@ -87,6 +100,7 @@ const Experience = () => {
           </div>
 
           {/* Experience Details */}
+          {!isMobile && (
           <div className="col-lg-6 ">
             <div className={`fade-right ${isVisible ? 'visible' : ''}`}>
               <div className=" bg-opacity-75 border border-secondary rounded-4 p-4 sticky-top top-0">
@@ -100,7 +114,7 @@ const Experience = () => {
                   </div>
                 </div>
 
-                <div className="d-flex align-items-center gap-2 text-muted mb-3">
+                <div className="d-flex align-items-center gap-2 text-white mb-3 ">
                   <Calendar size={16} />
                   <span>{mockData.experience[activeExperience].duration}</span>
                 </div>
@@ -135,8 +149,44 @@ const Experience = () => {
               </div>
             </div>
           </div>
+          )}
+
         </div>
       </div>
+      {isMobile && showModal && (
+  <div className="experience-modal-backdrop">
+    <div className="experience-modal">
+      <button
+        className="modal-close"
+        onClick={() => setShowModal(false)}
+      >
+        ✕
+      </button>
+
+      <h4>{mockData.experience[activeExperience].company}</h4>
+      <p className="text-danger">
+        {mockData.experience[activeExperience].role}
+      </p>
+
+      <p className="small text-secondary">
+        {mockData.experience[activeExperience].duration}
+      </p>
+
+      <h6 className="mt-3">Key Responsibilities</h6>
+      {mockData.experience[activeExperience].description.map((d, i) => (
+        <p key={i} className="small">{d}</p>
+      ))}
+
+      <h6 className="mt-3">Skills</h6>
+      <div className="d-flex flex-wrap gap-2">
+        {['Video Editing', 'Motion Graphics', 'Color Grading'].map((s, i) => (
+          <span key={i} className="badge bg-danger">{s}</span>
+        ))}
+      </div>
+    </div>
+  </div>
+)}
+
     </section>
   );
 };

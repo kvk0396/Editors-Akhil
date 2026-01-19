@@ -24,24 +24,48 @@ const Contact = () => {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
+
+    try {
+      const response = await fetch("https://formspree.io/f/xqeebbvl", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        setSubmitMessage("Thank you for your message! I'll get back to you soon.");
+        setFormData({ name: "", email: "", message: "" });
+      } else {
+        setSubmitMessage("Something went wrong. Please try again later.");
+      }
+    } catch (error) {
+      setSubmitMessage("Network error. Please try again.");
+    } finally {
       setIsSubmitting(false);
-      setSubmitMessage("Thank you for your message! I'll get back to you soon.");
-      setFormData({ name: '', email: '', message: '' });
-      setTimeout(() => setSubmitMessage(''), 5000);
-    }, 2000);
+      setTimeout(() => setSubmitMessage(""), 5000);
+    }
   };
 
-  const handleSocialClick = (platform) => {
-    alert(`Opening ${platform} - mock only`);
+
+  const handleSocialClick = (url) => {
+    window.open(url, "_blank", "noopener,noreferrer");
   };
+
 
   const handleWhatsAppClick = () => {
-    alert('Opening WhatsApp - mock only');
+    const phone = "919398109496"; // no +, no spaces
+    const message = "Hi Akhil, I came across your portfolio and would like to connect.";
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+    window.open(url, "_blank", "noopener,noreferrer");
   };
+
 
   return (
     <section id="contact" className="py-5 position-relative text-white overflow-hidden bg-hero-blue">
@@ -72,7 +96,7 @@ const Contact = () => {
                     <Mail size={20} />
                   </div>
                   <div>
-                    <small className="text-muted">Email</small><br />
+                    <small className="text-white">Email</small><br />
                     <a href={`mailto:${mockData.personal.email}`} className="text-white text-decoration-none">
                       {mockData.personal.email}
                     </a>
@@ -84,7 +108,7 @@ const Contact = () => {
                     <MapPin size={20} />
                   </div>
                   <div>
-                    <small className="text-muted">Location</small><br />
+                    <small className="text-white">Location</small><br />
                     <p className="mb-0 text-white">{mockData.personal.location}</p>
                   </div>
                 </div>
@@ -94,9 +118,9 @@ const Contact = () => {
                     <MessageCircle size={20} />
                   </div>
                   <div>
-                    <small className="text-muted">WhatsApp</small><br />
+                    <small className="text-white">Mobile</small><br />
                     <button onClick={handleWhatsAppClick} className="btn btn-link p-0 text-white">
-                      {mockData.social.whatsapp}
+                      {mockData.social.phone}
                     </button>
                   </div>
                 </div>
@@ -106,12 +130,20 @@ const Contact = () => {
               <div className="bg-secondary bg-opacity-10 border border-secondary rounded p-4">
                 <h5 className="text-white mb-3">Follow My Work</h5>
                 <div className="d-flex gap-3">
-                  <button onClick={() => handleSocialClick('YouTube')} className="btn btn-danger rounded-circle">
-                    <Youtube size={20} />
+                  <button
+                    className="icon-btn bg-youtube"
+                    onClick={() => handleSocialClick(mockData.social.youtube)}
+                  >
+                    <Youtube size={18} className="icon-hover text-secondary" />
                   </button>
-                  <button onClick={() => handleSocialClick('Instagram')} className="btn btn-gradient-pink rounded-circle">
-                    <Instagram size={20} />
+
+                  <button
+                    className="icon-btn bg-dark-subtle bg-instagram"
+                    onClick={() => handleSocialClick(mockData.social.instagram)}
+                  >
+                    <Instagram size={18} className="icon-hover text-secondary" />
                   </button>
+
                 </div>
               </div>
 
