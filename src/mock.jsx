@@ -11,7 +11,7 @@ export const mockData = {
     education: "Graduated in B.Tech in IT from CMR Engineering College",
     location: "Hyderabad",
     email: "akhilosma@gmail.com",
-    image: "https://res.cloudinary.com/di0zvszij/image/upload/v1768821425/profile_ciar0o.jpg",
+    image: "https://res.cloudinary.com/di0zvszij/image/upload/v1768846802/Photo9_wmyzgz.jpg",
     aboutmeImg : "https://res.cloudinary.com/di0zvszij/image/upload/v1768834631/Photo10_1_ddoqtz.jpg"
     
   },
